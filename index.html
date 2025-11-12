@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laporan Harian Perawatan｜Perawat Rumah Tangga</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="color-scheme" content="light dark" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Laporan Harian Perawatan</h1>
+  </header>
+
+  <main class="container">
+    <form id="careForm">
+      <section class="card">
+        <h2>Informasi Dasar</h2>
+        <div class="grid">
+          <label>
+            Tanggal Laporan
+            <input type="date" id="reportDate" name="reportDate" required />
+          </label>
+          <label>
+            Waktu Laporan
+            <input type="time" id="reportTime" name="reportTime" required />
+          </label>
+          <label>
+            Nama Perawat
+            <input type="text" id="caregiver" name="caregiver" value="PUJI" readonly />
+          </label>
+          <label>
+            Penerima Perawatan
+            <input type="text" id="patient" name="patient" value="媽媽" readonly />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Tanda Vital</h2>
+        <div class="grid">
+          <label>Suhu (°C)
+            <input type="number" name="temp" step="0.1" min="30" max="45" placeholder="mis. 36.5" />
+          </label>
+          <label>Tekanan darah (mmHg)
+            <input type="text" name="bp" placeholder="mis. 120/80" />
+          </label>
+          <label>Nadi (x/menit)
+            <input type="number" name="pulse" min="20" max="200" />
+          </label>
+          <label>Napas (x/menit)
+            <input type="number" name="rr" min="6" max="60" />
+          </label>
+          <label>SpO₂ (%)
+            <input type="number" name="spo2" min="50" max="100" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Perawatan Medis</h2>
+        <div class="grid">
+          <label>Pemberian makan (NG/PEG)
+            <select name="feeding">
+              <option value="Tidak">Tidak</option>
+              <option value="Normal">Normal</option>
+              <option value="Dikurangi">Dikurangi</option>
+              <option value="Ditambah">Ditambah</option>
+            </select>
+          </label>
+          <label>Frekuensi pengisapan dahak
+            <input type="number" name="suctionTimes" min="0" max="50" />
+          </label>
+          <label>Sifat dahak
+            <select name="sputum">
+              <option value="Jernih / sedikit">Jernih / sedikit</option>
+              <option value="Kuning-hijau / bertambah">Kuning-hijau / bertambah</option>
+              <option value="Kental / berdarah">Kental / berdarah</option>
+            </select>
+          </label>
+          <label>Kondisi stoma trakeostomi
+            <select name="trach">
+              <option value="Bersih / tanpa kemerahan">Bersih / tanpa kemerahan</option>
+              <option value="Kemerahan ringan">Kemerahan ringan</option>
+              <option value="Keluar cairan / bau">Keluar cairan / bau</option>
+            </select>
+          </label>
+          <label>Perawatan kateter urin (foley)
+            <select name="foley">
+              <option value="Lancar / warna urin normal">Lancar / warna urin normal</option>
+              <option value="Endapan / bau">Endapan / bau</option>
+              <option value="Terlepas / tersumbat">Terlepas / tersumbat</option>
+            </select>
+          </label>
+          <label>Ubah posisi & tepuk punggung
+            <input type="text" name="turning" placeholder="frekuensi, mis. tiap 2 jam" />
+          </label>
+          <label>Penilaian kulit / dekubitus
+            <select name="skin">
+              <option value="Utuh / tanpa kemerahan">Utuh / tanpa kemerahan</option>
+              <option value="Kemerahan lokal">Kemerahan lokal</option>
+              <option value="Diduga dekubitus / luka">Diduga dekubitus / luka</option>
+            </select>
+          </label>
+          <label>Eliminasi (BAB/BAK)
+            <input type="text" name="excretion" placeholder="frekuensi & sifat, mis. BAB 1x bentuk padat" />
+          </label>
+          <label class="full">Penggunaan obat
+            <textarea name="meds" rows="2" placeholder="obat terjadwal/darurat, nama & dosis"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Kegiatan Harian</h2>
+        <div class="grid">
+          <label>Kebersihan pribadi
+            <input type="text" name="hygiene" placeholder="mandi, ganti baju, kebersihan mulut" />
+          </label>
+          <label>Kerapian lingkungan
+            <input type="text" name="environment" placeholder="bersih-bersih kamar, cuci pakaian" />
+          </label>
+          <label>Pengisian perlengkapan
+            <input type="text" name="supplies" placeholder="popok, kain kasa, nutrisi, dll." />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Kejadian Tidak Terduga</h2>
+        <div class="grid">
+          <label class="full">Deskripsi kejadian
+            <textarea name="incident" rows="3" placeholder="muntah, demam, kejang, sesak, jatuh, alat bermasalah, dll."></textarea>
+          </label>
+          <label>Unggah foto/video (opsional)
+            <input type="file" id="evidence" name="evidence" accept="image/*,video/*" multiple />
+          </label>
+        </div>
+        <p class="hint">* Jika ada keadaan gawat, hubungi majikan via telepon terlebih dahulu, lalu isi catatan di sini.</p>
+      </section>
+
+      <section class="card">
+        <h2>Kirim</h2>
+        <div class="grid">
+          <label>Cara kirim
+            <select id="submitMode" name="submitMode">
+              <option value="download">Unduh JSON (offline)</option>
+              <option value="print">Cetak / Simpan PDF</option>
+              <option value="webhook">Kirim ke cloud (butuh endpoint)</option>
+            </select>
+          </label>
+          <label id="webhookWrap" class="hidden">Endpoint Cloud (URL POST)
+            <input type="url" id="webhookUrl" placeholder="tempel URL Google Apps Script/Webhook" />
+          </label>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Kirim Laporan Hari Ini</button>
+          <button class="btn btn-secondary" type="reset">Kosongkan Form</button>
+        </div>
+      </section>
+    </form>
+
+    <section class="card" id="previewCard" hidden>
+      <h2>Hasil Pengiriman</h2>
+      <pre id="result"></pre>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Versi 1.1 ｜ Disarankan kirim sebelum 21:00 dan unggah bukti via LINE</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
